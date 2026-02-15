@@ -27,6 +27,7 @@ public class AccuWeatherPage {
     public void open() {
         driver.get("https://www.accuweather.com");
         driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
     }
 
     public void acceptCookies() {

@@ -8,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.testng.Assert;
+import org.testng.annotations.AfterTest;
 import pages.AccuWeatherPage;
 import pages.WeatherSAPage;
 
@@ -26,14 +27,19 @@ public class WeatherComparisonSteps {
         driver = new EdgeDriver(options);
         driver.manage().deleteAllCookies();
         accuPage = new AccuWeatherPage(driver);
-        saPage = new WeatherSAPage(driver);
+//        saPage = new WeatherSAPage(driver);
         accuPage.open();
         accuPage.acceptCookies();
     }
 
-    @And("I search for {string}")
-    public void iSearchForCity(String cityName) {
+    @And("I search AccuWeather for {string}")
+    public void iSearchAccuWeatherForCity(String cityName) {
         accuPage.searchCity(cityName);
+    }
+
+    @And("I search WeatherSA for {string}")
+    public void iSearchWeatherSAForCity(String cityName) {
+        saPage.searchCity(cityName);
     }
 
     @When("I retrieve the high temperature from AccuWeather")
@@ -44,6 +50,7 @@ public class WeatherComparisonSteps {
 
     @And("I open WeatherSA")
     public void iOpenWeatherSA() {
+        saPage = new WeatherSAPage(driver);
         saPage.open();
     }
 
@@ -57,6 +64,6 @@ public class WeatherComparisonSteps {
     public void compareTemperatures() {
         String errMsg = String.format("High temperatures do not match! AccuWeather: %s, WeatherSA: %s", hAccuWeather, hWeatherSA);
         Assert.assertEquals(hAccuWeather, hWeatherSA, errMsg);
-        driver.quit();
+        driver.close();
     }
 }

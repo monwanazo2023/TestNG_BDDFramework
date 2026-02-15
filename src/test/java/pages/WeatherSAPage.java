@@ -15,7 +15,7 @@ public class WeatherSAPage {
     private WebDriverWait wait;
 
     private By searchBox = By.id("search");
-    private By highTemp = By.xpath("//ul/li[3]/a[2]/span[1]");
+    private By highTemp = By.xpath("/html/body/div[5]/div[3]/div/div[1]/div[2]/div[2]/div[1]/p[2]/span[1]");
 
     public WeatherSAPage(WebDriver driver) {
         this.driver = driver;
@@ -25,6 +25,7 @@ public class WeatherSAPage {
     public void open() {
         driver.get("https://www.weathersa.co.za/");
         driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
     }
 
     public void searchCity(String cityName) {
